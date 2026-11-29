@@ -126,11 +126,18 @@ test.describe.serial( 'Campaign admin UI', () => {
 			`${ TESTS_URL }/wp-admin/post.php?post=${ campaignId }&action=edit`
 		);
 
-		// Dismiss the block editor welcome modal if present.
-		const modal = page.locator( '.components-modal__screen-overlay' );
-		if ( await modal.isVisible() ) {
-			await page.keyboard.press( 'Escape' );
-			await modal.waitFor( { state: 'hidden', timeout: 5000 } );
+		// Dismiss the block editor welcome modal if present. It can render
+		// after the editor page finishes loading, so wait briefly for it
+		// instead of checking visibility immediately.
+		const welcomeGuide = page.getByRole( 'dialog', {
+			name: 'Welcome to the editor',
+		} );
+		try {
+			await welcomeGuide.waitFor( { state: 'visible', timeout: 5000 } );
+			await welcomeGuide.getByRole( 'button', { name: 'Close' } ).click();
+			await welcomeGuide.waitFor( { state: 'hidden', timeout: 5000 } );
+		} catch {
+			// No welcome guide on this run.
 		}
 
 		// Click the "Campaign Settings" button in the editor top bar

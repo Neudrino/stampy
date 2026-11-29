@@ -83,7 +83,7 @@ test.describe( 'Admin subscribers/lists management', () => {
 
 		// Verify the first row has a non-empty email cell.
 		const firstEmail = page
-			.locator( '.wp-list-table tbody tr td.column-email' )
+			.locator( '.wp-list-table tbody tr .column-email' )
 			.first();
 		await expect( firstEmail ).not.toBeEmpty();
 	} );
@@ -105,7 +105,7 @@ test.describe( 'Admin subscribers/lists management', () => {
 
 		// Verify the first row has a non-empty name cell.
 		const firstName = page
-			.locator( '.wp-list-table tbody tr td.column-name' )
+			.locator( '.wp-list-table tbody tr .column-name' )
 			.first();
 		await expect( firstName ).not.toBeEmpty();
 	} );

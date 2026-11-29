@@ -191,7 +191,6 @@ class SubmissionLogFixTest extends WP_UnitTestCase {
 		// the log method suppresses errors.
 		$reflection = new \ReflectionClass( $repo );
 		$table_method = $reflection->getMethod( 'table' );
-		$table_method->setAccessible( true );
 
 		// Call log() which should not produce any output even on error.
 		// Since the table exists and has the correct schema, this should

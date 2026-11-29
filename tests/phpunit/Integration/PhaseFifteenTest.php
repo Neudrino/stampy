@@ -220,13 +220,13 @@ class PhaseFifteenTest extends WP_UnitTestCase {
 
 		// Parse the CSV to simulate what the frontend would send.
 		$rows    = array();
-		$lines   = str_getcsv( $csv, "\n" );
-		$headers = str_getcsv( array_shift( $lines ) );
+		$lines   = str_getcsv( $csv, "\n", '"', '\\' );
+		$headers = str_getcsv( array_shift( $lines ), ',', '"', '\\' );
 		foreach ( $lines as $line ) {
 			if ( '' === trim( $line ) ) {
 				continue;
 			}
-			$values = str_getcsv( $line );
+			$values = str_getcsv( $line, ',', '"', '\\' );
 			$rows[] = array_combine( $headers, $values );
 		}
 

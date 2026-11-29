@@ -572,7 +572,6 @@ class AdminSubscribersTest extends WP_UnitTestCase {
 		// Access the page_meta cache directly to verify column rendering.
 		$reflection = new \ReflectionClass( $table );
 		$prop       = $reflection->getProperty( 'page_meta' );
-		$prop->setAccessible( true );
 
 		$item = new \stdClass();
 		$item->id = (int) $subscriber->id;
