@@ -33,7 +33,7 @@ final class UnsubscribeController {
 	 *
 	 * @var string
 	 */
-	public const NAMESPACE = 'stampy/v1';
+	public const API_NAMESPACE = 'stampy/v1';
 
 	/**
 	 * Subscriber repository.
@@ -70,7 +70,7 @@ final class UnsubscribeController {
 	 */
 	public function register_routes(): void {
 		register_rest_route(
-			self::NAMESPACE,
+			self::API_NAMESPACE,
 			'unsubscribe',
 			array(
 				'methods'             => 'POST',
@@ -102,7 +102,7 @@ final class UnsubscribeController {
 		);
 
 		register_rest_route(
-			self::NAMESPACE,
+			self::API_NAMESPACE,
 			'unsubscribe-all',
 			array(
 				'methods'             => 'POST',

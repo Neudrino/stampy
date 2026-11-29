@@ -34,7 +34,7 @@ final class PreferencesController {
 	 *
 	 * @var string
 	 */
-	public const NAMESPACE = 'stampy/v1';
+	public const API_NAMESPACE = 'stampy/v1';
 
 	/**
 	 * Subscriber repository.
@@ -81,7 +81,7 @@ final class PreferencesController {
 	 */
 	public function register_routes(): void {
 		register_rest_route(
-			self::NAMESPACE,
+			self::API_NAMESPACE,
 			'preferences',
 			array(
 				array(

@@ -31,7 +31,7 @@ final class ImportExportController {
 	 *
 	 * @var string
 	 */
-	public const NAMESPACE = 'stampy/v1';
+	public const API_NAMESPACE = 'stampy/v1';
 
 	/**
 	 * Export route.
@@ -70,7 +70,7 @@ final class ImportExportController {
 	 */
 	public function register_routes(): void {
 		register_rest_route(
-			self::NAMESPACE,
+			self::API_NAMESPACE,
 			self::EXPORT_ROUTE,
 			array(
 				'methods'             => 'GET',
@@ -93,7 +93,7 @@ final class ImportExportController {
 		);
 
 		register_rest_route(
-			self::NAMESPACE,
+			self::API_NAMESPACE,
 			self::IMPORT_ROUTE,
 			array(
 				'methods'             => 'POST',

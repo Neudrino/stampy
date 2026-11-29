@@ -90,14 +90,14 @@ final class ImportExportService {
 			return '';
 		}
 
-		fputcsv( $output, $columns, $delimiter );
+		fputcsv( $output, $columns, $delimiter, '"', '\\' );
 
 		foreach ( $rows as $row ) {
 			$line = array();
 			foreach ( $columns as $col ) {
 				$line[] = isset( $row[ $col ] ) ? (string) $row[ $col ] : '';
 			}
-			fputcsv( $output, $line, $delimiter );
+			fputcsv( $output, $line, $delimiter, '"', '\\' );
 		}
 
 		rewind( $output );
